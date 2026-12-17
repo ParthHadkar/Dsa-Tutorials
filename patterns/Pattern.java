@@ -5,9 +5,69 @@ class Pattern {
     public static void pattern_01(int n){
         for (int i= 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                System.err.print("* ");
+                System.out.print("* ");
             }
-            System.err.println("");
+            System.out.println("");
+        }
+    }
+
+    public static void pattern_02(int n){
+        for (int i= 0; i < n; i++) {
+            for (int j = 0; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println("");
+        }
+    }
+
+    public static void pattern_03(int n){
+        for (int i= 0; i < n; i++) {
+            for (int j = 0; j <= i; j++) {
+                System.out.print(j+1+" ");
+            }
+            System.out.println("");
+        }
+    }
+
+    public static void pattern_04(int n){
+        for (int i= 0; i < n; i++) {
+            for (int j = 0; j <= i; j++) {
+                System.out.print(i+1+" ");
+            }
+            System.out.println("");
+        }
+    }
+
+    public static void pattern_05(int n){
+        for (int i= 0; i < n; i++) {
+            for (int j = 0; j < n - i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println("");
+        }
+    }
+
+    public static void pattern_06(int n){
+        for (int i= 0; i < n; i++) {
+            for (int j = 0; j < n - i; j++) {
+                System.out.print(j+1+" ");
+            }
+            System.out.println("");
+        }
+    }
+
+    public static void pattern_07(int n){
+        for (int i= 0; i < n; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                System.out.print(" ");
+            }
+            for (int k = 0; k < 2 * i + 1; k++) {
+                System.out.print("*");
+            }
+            for (int m = 0; m < n - i - 1; m++) {
+                System.out.print(" ");
+            }
+            System.out.println("");
         }
     }
 
@@ -18,7 +78,13 @@ class Pattern {
         for (int i= 0; i < t; i++) {
              System.out.println("Enter the n:");
             int n = lScanner.nextInt();
-            Pattern.pattern_01(n);
+            //Pattern.pattern_01(n);
+            //Pattern.pattern_02(n);
+            //Pattern.pattern_03(n);
+            //Pattern.pattern_04(n);
+            //Pattern.pattern_05(n);
+            //Pattern.pattern_06(n);
+            Pattern.pattern_07(n);
         }
     }
 }
