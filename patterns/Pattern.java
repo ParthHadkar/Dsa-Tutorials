@@ -123,6 +123,49 @@ class Pattern {
         }
     }
 
+    public static void pattern_11(int n) {
+        for (int i = 0; i < n; i++) {
+            int lStar = (i % 2 == 0) ? 1  : 0;
+            for (int j =0; j <= i; j++){
+                System.out.print(lStar);
+                lStar = 1 - lStar;
+            }
+            System.err.println();
+        }
+    }
+
+    public static void pattern_12(int n) {
+        for (int i = 0; i < n; i++) {
+            for (int j =0; j <= i; j++){
+                System.out.print(j+1);
+            }
+            for (int j = i + 1; j < 2 * n - i - 1; j++){
+                System.out.print(" ");
+            }   
+            for (int j =i; j >= 0; j--){
+                System.out.print(j+1);
+            } 
+            System.err.println();
+        }
+    }
+
+    public static void pattern_12_b(int n) {
+        int lSpace = 2 * (n - 1);
+        for (int i = 0; i < n; i++) {
+            for (int j =0; j <= i; j++){
+                System.out.print(j+1);
+            }
+            for (int j = 0; j < lSpace; j++){
+                System.out.print(" ");
+            }   
+            for (int j =i; j >= 0; j--){
+                System.out.print(j+1);
+            } 
+            System.err.println();
+            lSpace -= 2;
+        }
+    }
+
     public static void main(String[] args) {
         Scanner lScanner = new Scanner(System.in);
         System.out.println("Enter the t:");
@@ -139,7 +182,10 @@ class Pattern {
             //Pattern.pattern_07(n);
             //Pattern.pattern_08(n);
             //Pattern.pattern_09(n);
-            Pattern.pattern_10(n);
+            //Pattern.pattern_10(n);
+            //Pattern.pattern_11(n);
+            //Pattern.pattern_12(n);
+            Pattern.pattern_12_b(n);
         }
     }
 }
