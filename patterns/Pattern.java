@@ -114,8 +114,8 @@ class Pattern {
     }
 
     public static void pattern_10(int n) {
-        for (int i = 0; i <= 2 * n - 1; i++) {
-            int lStar = (i <= n) ? i  : 2 * n - i;
+        for (int i = 0; i < 2 * n - 1; i++) {
+            int lStar = (i < n - 1) ? i + 1  : 2 * n - i - 1;
             for (int j =0; j < lStar; j++){
                 System.out.print("*");
             }
