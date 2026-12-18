@@ -71,6 +71,21 @@ class Pattern {
         }
     }
 
+    public static void pattern_08(int n){
+        for (int i= 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                System.out.print(" ");
+            }
+            for (int k = 0; k < 2 * n - (2 * i + 1); k++) {
+                System.out.print("*");
+            }
+            for (int m = 0; m < i; m++) {
+                System.out.print(" ");
+            }
+            System.out.println("");
+        }
+    }
+
     public static void main(String[] args) {
         Scanner lScanner = new Scanner(System.in);
         System.out.println("Enter the t:");
@@ -84,7 +99,8 @@ class Pattern {
             //Pattern.pattern_04(n);
             //Pattern.pattern_05(n);
             //Pattern.pattern_06(n);
-            Pattern.pattern_07(n);
+            //Pattern.pattern_07(n);
+            Pattern.pattern_08(n);
         }
     }
 }
