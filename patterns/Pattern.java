@@ -119,7 +119,7 @@ class Pattern {
             for (int j =0; j < lStar; j++){
                 System.out.print("*");
             }
-            System.err.println();
+            System.out.println();
         }
     }
 
@@ -130,7 +130,7 @@ class Pattern {
                 System.out.print(lStar);
                 lStar = 1 - lStar;
             }
-            System.err.println();
+            System.out.println();
         }
     }
 
@@ -145,7 +145,7 @@ class Pattern {
             for (int j =i; j >= 0; j--){
                 System.out.print(j+1);
             } 
-            System.err.println();
+            System.out.println();
         }
     }
 
@@ -161,8 +161,47 @@ class Pattern {
             for (int j =i; j >= 0; j--){
                 System.out.print(j+1);
             } 
-            System.err.println();
+            System.out.println();
             lSpace -= 2;
+        }
+    }
+
+    public static void pattern_13(int n) {
+        int lNum = 1;
+        for (int i = 0; i < n; i++) {
+            for (int j =0; j <= i; j++){
+                System.out.print(lNum + " ");
+                lNum += 1;
+            }
+            System.out.println();
+        }
+    }
+
+    public static void pattern_14(int n) {
+        for (int i = 0; i < n; i++) {
+            for (char chr = 'A'; chr <= 'A' + i; chr++){
+                System.out.print(chr);
+            }
+            System.out.println();
+        }
+    }
+
+    public static void pattern_15(int n) {
+        for (int i = 0; i < n; i++) {
+            for (char chr = 'A'; chr <= 'A' + (n - i - 1); chr++){
+                System.out.print(chr);
+            }
+            System.out.println();
+        }
+    }
+
+    public static void pattern_16(int n) {
+        for (int i = 0; i < n; i++) {
+            char chr = (char) ('A' + i);
+            for (int j =0; j <= i; j++){
+                System.out.print(chr);
+            }
+            System.out.println();
         }
     }
 
@@ -185,7 +224,11 @@ class Pattern {
             //Pattern.pattern_10(n);
             //Pattern.pattern_11(n);
             //Pattern.pattern_12(n);
-            Pattern.pattern_12_b(n);
+            //Pattern.pattern_12_b(n);
+            //Pattern.pattern_13(n);
+            //Pattern.pattern_14(n);
+            //Pattern.pattern_15(n);
+            Pattern.pattern_16(n);
         }
     }
 }
