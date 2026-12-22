@@ -297,7 +297,7 @@ class Pattern {
     public static void pattern_20(int n) {
         int lSpace = 2 * n - 2;
         for (int i = 0; i < 2 * n - 1; i++) {
-            int lStar = (i < n -1) ? i +1 : 2 * n - i -1;
+            int lStar = (i < n - 1) ? i + 1 : 2 * n - i - 1;
             for (int j = 0; j < lStar; j++){
                 System.out.print("*");
             }
