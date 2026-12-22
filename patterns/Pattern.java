@@ -317,6 +317,32 @@ class Pattern {
         }
     }
 
+    public static void pattern_21(int n) {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++){
+                if (i == 0 || i == n -1 || j == 0 || j == n -1)
+                    System.out.print("*");
+                else
+                   System.out.print(" "); 
+            }
+            System.out.println();
+        }
+    }
+
+    public static void pattern_22(int n) {
+        for (int i = 0; i < 2 * n - 1; i++) {
+            for (int j = 0; j < 2 * n - 1; j++){
+                int lTop = i;
+                int lLeft = j;
+                int lRight = (2 * n - 2) - j;
+                int lBottom = (2 * n - 2) - i;
+                int lDistance = n - Math.min(Math.min(lTop, lLeft), Math.min(lRight, lBottom));
+                System.out.print(lDistance);
+            }
+            System.out.println();
+        }
+    }
+
     public static void main(String[] args) {
         Scanner lScanner = new Scanner(System.in);
         System.out.println("Enter the t:");
@@ -345,7 +371,9 @@ class Pattern {
             //Pattern.pattern_18(n);
             //Pattern.pattern_19(n);
             //Pattern.pattern_19_b(n);
-            Pattern.pattern_20(n);
+            //Pattern.pattern_20(n);
+            //Pattern.pattern_21(n);
+            Pattern.pattern_22(n);
         }
     }
 }
