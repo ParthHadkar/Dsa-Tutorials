@@ -294,6 +294,29 @@ class Pattern {
         }
     }
 
+    public static void pattern_20(int n) {
+        int lSpace = 2 * n - 2;
+        for (int i = 0; i < 2 * n - 1; i++) {
+            int lStar = (i < n -1) ? i +1 : 2 * n - i -1;
+            for (int j = 0; j < lStar; j++){
+                System.out.print("*");
+            }
+            for (int j = 0; j < lSpace; j++){
+                System.out.print(" ");
+            }
+            for (int j = 0; j < lStar; j++){
+                System.out.print("*");
+            }
+            System.out.println();
+            if (i < n - 1) {
+                lSpace -= 2;
+            }
+            else {
+                lSpace += 2;
+            }
+        }
+    }
+
     public static void main(String[] args) {
         Scanner lScanner = new Scanner(System.in);
         System.out.println("Enter the t:");
@@ -321,7 +344,8 @@ class Pattern {
             //Pattern.pattern_17(n);
             //Pattern.pattern_18(n);
             //Pattern.pattern_19(n);
-            Pattern.pattern_19_b(n);
+            //Pattern.pattern_19_b(n);
+            Pattern.pattern_20(n);
         }
     }
 }
