@@ -337,7 +337,7 @@ class Pattern {
                 int lRight = (2 * n - 2) - j;
                 int lBottom = (2 * n - 2) - i;
                 int lDistance = n - Math.min(Math.min(lTop, lLeft), Math.min(lRight, lBottom));
-                System.out.print(lDistance);
+                System.out.print(lDistance + " ");
             }
             System.out.println();
         }
