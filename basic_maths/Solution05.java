@@ -54,7 +54,7 @@ public class Solution05 {
 
     public int[] divisors2(int n) {
         List<Integer> lDivisors = new ArrayList<>();
-        for (int i = 1; i <= Math.sqrt(n) ; i++) {
+        for (int i = 1; i*i <= n ; i++) { //Math.sqrt(n)
             if (n % i == 0) {
                 lDivisors.add(i);
                 if (n / i != i) {
