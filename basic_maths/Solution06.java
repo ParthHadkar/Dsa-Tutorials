@@ -14,10 +14,10 @@ public class Solution06 {
         for (int i = 1; i*i <= n; i++) {
             if (n % i == 0) {
                 lCount++;
-            if (n / i != i) {
-                lCount++;
+                if (n / i != i) {
+                    lCount++;
+                }
             }
-        }
         }
         return (lCount == 2);
     }
