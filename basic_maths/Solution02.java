@@ -2,6 +2,10 @@ package basic_maths;
 
 import java.util.Scanner;
 
+/**
+ * Reverse a number
+ * Solution02
+ */
 public class Solution02 {
 
     public int reverse(int x) {
