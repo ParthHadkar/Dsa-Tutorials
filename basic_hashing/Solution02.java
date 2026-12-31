@@ -11,65 +11,37 @@ import java.util.Scanner;
  * Solution02
  */
 public class Solution02 {
-    
+
     public int secondMostFrequentElement(int[] nums) {
         if (nums == null || nums.length == 0)
             return -1;
-        int lHighestFrequency = 0;
-        int lHighestNum = nums[0];
-        int lSecondHighestFrequency = 0;
-        int lSecondHighestNum = 0;
-        Map<Integer, Integer> lFrequencyMap =  new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            int lFrequency =  lFrequencyMap.getOrDefault(nums[i], 0) + 1;
-            System.out.println(lFrequency +" "+nums[i]);
-            lFrequencyMap.put(nums[i], lFrequency);
-            if (lFrequency > lHighestFrequency) {
-                lHighestFrequency = lFrequency;
-                lHighestNum = nums[i];
-            }
-            else if (lFrequency == lHighestFrequency) {
-                lHighestNum = Math.min(nums[i], lHighestNum);
-            }
-            else if (lFrequency > lSecondHighestFrequency) {
-                lSecondHighestFrequency = lFrequency;
-                lSecondHighestNum = nums[i];
-
-            }
-             else if (lFrequency == lSecondHighestFrequency) {
-                lSecondHighestNum = Math.min(nums[i], lSecondHighestNum);
-            }
-        }
-        return lSecondHighestNum;
-    }
-
-    public int secondMostFrequentElement1(int[] nums) {
-        if (nums == null || nums.length == 0)
-            return -1;
         Map<Integer, Integer> lFrequencyMap =  new HashMap<>();
         for (int i = 0; i < nums.length; i++) {
             int lFrequency =  lFrequencyMap.getOrDefault(nums[i], 0) + 1;
             lFrequencyMap.put(nums[i], lFrequency);
         }
         int lHighestFrequency = 0;
-        int lHighestNum = nums[0];
         int lSecondHighestFrequency = 0;
-        int lSecondHighestNum = nums[0];
+        int lHighestNum = -1;
+        int lSecondHighestNum = -1;
         for (Map.Entry<Integer, Integer> lEntry : lFrequencyMap.entrySet()) {
+            int lNum = lEntry.getKey();
             int lFrequency = lEntry.getValue();
-            if (lFrequency > lHighestFrequency || (lFrequency == lHighestFrequency && lEntry.getKey() < lHighestNum)) {
+            if (lFrequency > lHighestFrequency) {
+                lSecondHighestFrequency = lHighestFrequency;
+                lSecondHighestNum = lHighestNum;
                 lHighestFrequency = lFrequency;
-                lHighestNum = lEntry.getKey();
+                lHighestNum = lNum;
             }
             else if (lFrequency == lHighestFrequency) {
-                lHighestNum = Math.min(lEntry.getKey(), lHighestNum);
+                lHighestNum = Math.min(lNum, lHighestNum);
             }
             else if (lFrequency > lSecondHighestFrequency) {
                 lSecondHighestFrequency = lFrequency;
-                lSecondHighestNum = lEntry.getKey();
+                lSecondHighestNum = lNum;
             }
             else if (lFrequency == lSecondHighestFrequency) {
-                lSecondHighestNum = Math.min(lEntry.getKey(), lSecondHighestNum);
+                lSecondHighestNum = Math.min(lNum, lSecondHighestNum);
             }
         }
         return lSecondHighestNum;
