@@ -6,6 +6,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * Highest Occurring Element in an Array
+ * Solution01
+ */
 public class Solution01 {
     
     public int mostFrequentElement(int[] nums) {
@@ -42,6 +46,31 @@ public class Solution01 {
             }
         }
         return lHighestNum;
+    }
+
+    public int maxFrequency(int[] nums, int k) {
+        if (nums == null || nums.length == 0)
+            return -1;
+        int lHighestFrequency = 0;
+        Arrays.sort(nums);
+        for (int i = 0; i < nums.length; i++) {
+            int lFrequency = 0;
+            int lNum = nums[i];
+            int lTotalOperation = 0;
+            for (int j = i; j >= 0; j--) {
+                int z = nums[j];
+                int operation = lNum - z;
+                lTotalOperation += operation;
+                if (lTotalOperation > k) {
+                    break;
+                }
+                lFrequency++;
+                if (lFrequency > lHighestFrequency) {
+                    lHighestFrequency = lFrequency;
+                }
+            }
+        }
+        return lHighestFrequency;
     }
 
     public static void main(String[] args) throws Exception {
